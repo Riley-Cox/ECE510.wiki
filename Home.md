@@ -1,1 +1,21 @@
-Welcome to the ECE510 wiki!
+# Welcome to Riley Cox's ECE510 wiki!
+
+## Week 1 CodeFest 
+
+### Challenge #4
+
+By using ChatGPT I will try to replicate a Spiking Neuron Array from this paper https://arxiv.org/pdf/2402.10920 and note the outcomes the LLM gives me.
+
+This is the initial prompt that I input into ChatGPT: Can you write a SystemVerilog module for a spiking leaky integrate and fire neuron. Including a multibit current input and a refractory period
+
+I then asked ChatGPT if it could create a testbench to verify the functionality of the module.
+
+I found an error on line 35, the LHS required 16 bits while the RHS was trying to give it 32 bits.
+
+The same error was in line 44, after telling ChatGPT the issue it quickly fixed the error.
+
+Asking ChatGPT if the module checked for underflow resulted in ChatGPT to find the error and fix it.
+
+With these changes, there was a new error with the overflow logic. That seemed to fix that error.
+
+Continued asking if there were any errors in the code/design until it could not find any.
