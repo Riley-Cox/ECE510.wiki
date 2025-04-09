@@ -19,3 +19,10 @@ Asking ChatGPT if the module checked for underflow resulted in ChatGPT to find t
 With these changes, there was a new error with the overflow logic. That seemed to fix that error.
 
 Continued asking if there were any errors in the code/design until it could not find any.
+
+Running this design in questasim showed no errors, but the results were not ideal; the outputs were alwasy {0,0} meaning we were never spiking
+
+I asked it about this, and it suggested changing the weight calculation. Doing this showed better results, with the network spiking occasionally
+
+The neuron network files can be seen on this github, the full transcript is provided in a .txt file.
+
