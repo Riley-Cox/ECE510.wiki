@@ -1,8 +1,7 @@
-# Welcome to Riley Cox's ECE510 wiki!
 
-## Week 1 CodeFest 
+# Week 1 CodeFest 
 
-### Challenge #4
+## Challenge #4
 
 By using ChatGPT I will try to replicate a Spiking Neuron Array from this paper https://arxiv.org/pdf/2402.10920 and note the outcomes the LLM gives me.
 
