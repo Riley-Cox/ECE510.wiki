@@ -14,3 +14,6 @@ The only mistake that was made was it initially wasn't using a sigmoid activatio
 
 
 The full transcript of how I acheived this output can be seen below
+
+# Challenge 8
+
