@@ -282,6 +282,7 @@ It looks like the animation couldn't be saved due to a connection issue, but no 
     Saves it as a nand_learning.gif in the working directory.
 
 Let me know if you want a version for XOR, or one that plots loss over time too!
+```
 
 # Challenge 8
 ### Implementing a multi-layer feed-forward perceptron network. 
