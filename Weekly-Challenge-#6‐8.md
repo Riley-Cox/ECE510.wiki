@@ -2,17 +2,223 @@
 ### Creating a simple neuron (perceptron) with two inputs and a sigmoid activation function and train for NAND
 
 I used ChatGPT to create a perceptron that can handle NAND, a single neuron cannot handle XOR so a multilayer perceptron was created for that.
+The single neuron is able to solve the NAND function, but because it is a simple neuron it cannot properly sovle XOR. The results are shown below.
 
+![](https://github.com/Riley-Cox/ECE510/blob/main/challenge6/SimpleNeuronNANDXOR.png)
 
-The training process of the single neuron is animated and saved as gif. 
+As the output shows, the neuron correctly solves NAND but even at 10000 epochs it still cannot solve XOR. 
+The transcript for this can be seen below.
+
+```
+User:
+Can you make a simple neuron with two inputs and a sigmoid activation function and use the perceptron learning rule to train the neuron to realize the NAND logical function and the XOR logical function?
+
+Assistant:
+Sure! I can guide you through implementing a simple neuron with two inputs and a sigmoid activation function, and then training it using the perceptron learning rule to realize both the NAND and XOR logical functions.
+1. Neuron Definition:
+
+The neuron will have:
+
+    2 inputs, x1x1​ and x2x2​
+
+    Weights, w1w1​ and w2w2​
+
+    A bias term, bb
+
+    A sigmoid activation function for output
+
+The output of the neuron, yy, is calculated as:
+y=σ(w1⋅x1+w2⋅x2+b)
+y=σ(w1​⋅x1​+w2​⋅x2​+b)
+
+where σσ is the sigmoid function:
+σ(z)=11+e−z
+σ(z)=1+e−z1​
+2. Perceptron Learning Rule:
+
+The perceptron learning rule is used to update the weights and bias based on the error in the prediction.
+
+The update rule is:
+
+    wi←wi+Δwiwi​←wi​+Δwi​
+
+    Δwi=η⋅(t−y)⋅xiΔwi​=η⋅(t−y)⋅xi​, where:
+
+        tt is the target output (truth table value)
+
+        yy is the actual output
+
+        ηη is the learning rate
+
+        xixi​ are the inputs
+
+    Bias bb is updated similarly: b←b+η⋅(t−y)b←b+η⋅(t−y)
+
+We'll use the above rule to train the neuron on both the NAND and XOR logical functions.
+3. Training for NAND Function:
+
+The truth table for NAND is as follows:
+x1	x2	Output (t)
+0	0	1
+0	1	1
+1	0	1
+1	1	0
+4. Training for XOR Function:
+
+The truth table for XOR is:
+x1	x2	Output (t)
+0	0	0
+0	1	1
+1	0	1
+1	1	0
+Steps:
+
+    Initialize weights w1,w2w1​,w2​, and bias bb with small random values.
+
+    For each training example:
+
+        Compute the output of the neuron.
+
+        Calculate the error as t−yt−y.
+
+        Update weights and bias using the perceptron learning rule.
+
+    Repeat until convergence (usually a set number of epochs or until the error is small enough).
+
+Now, I'll simulate the training process for both the NAND and XOR logical functions using this approach. Let me know if you'd like me to run the code for this or further explain any part of it!
+
+User:
+Can you implement it in python?
+
+Assistant:
+Sure! Here's a Python implementation of the neuron with two inputs, using the sigmoid activation function and the perceptron learning rule to train the neuron for both the NAND and XOR logical functions.
+
+Explanation:
+
+    Sigmoid Activation Function: The sigmoid function maps input values to a range between 0 and 1, which is useful for binary classification tasks like NAND and XOR.
+
+    Training the Perceptron: The function train_perceptron trains the neuron by:
+
+        Initializing random weights and biases.
+
+        Iterating through the training examples, computing the error, and updating the weights and bias using the perceptron learning rule.
+
+    Testing: After training, the test_perceptron function is used to compute the output of the trained neuron on the given input.
+
+    NAND and XOR Training: We train separate perceptrons for both NAND and XOR functions.
+
+    Epochs: The training loop runs for a fixed number of epochs (10,000 in this case), and the error is printed every 1000 epochs for monitoring.
+
+Expected Output:
+
+    After running this code, you'll see the outputs of the trained neuron for both the NAND and XOR functions.
+
+    The outputs should approximate the correct values (NAND: [1, 1, 1, 0], XOR: [0, 1, 1, 0]).
+
+Let me know if you'd like further explanations or modifications!
+
+User:
+There are not enough epochs for xor
+
+Assistant:
+You're correct! The XOR function is more complex and cannot be learned by a simple perceptron (a single-layer neural network) because it is not linearly separable. A single-layer perceptron will not be able to correctly model XOR without more sophisticated methods, such as multi-layer networks (like a neural network with hidden layers).
+
+However, if you still want to proceed with the current single-layer perceptron (for educational purposes or for experimenting with learning rates and epochs), I recommend increasing the number of epochs significantly, and tweaking the learning rate. A higher number of epochs might help, but for XOR to be learned correctly with a single-layer perceptron, it often needs to be extended into a multi-layer neural network.
+
+To try to get better results with a single-layer perceptron for XOR, let's increase the number of epochs, but keep in mind that we may still not achieve perfect accuracy without a multi-layer approach.
+
+User:
+I'm not getting the correct outputs for xor
+
+Assistant:
+As mentioned earlier, a single-layer perceptron (SLP) is not capable of correctly solving the XOR problem because XOR is not linearly separable. A single-layer perceptron can only solve problems that are linearly separable, such as the NAND function.
+
+To solve the XOR problem, we need to use a multi-layer perceptron (MLP) with at least one hidden layer. A multi-layer perceptron can learn non-linear decision boundaries and can successfully model the XOR function.
+
+Here’s a step-by-step plan to modify your implementation and use a simple neural network with one hidden layer to solve the XOR problem.
+Steps to implement an MLP for XOR:
+
+    Add a hidden layer: Use at least one hidden layer between the input and output layers.
+
+    Use the sigmoid activation function: Apply the sigmoid function in both the hidden layer and the output layer.
+
+    Backpropagation for training: Instead of the perceptron learning rule, we'll use backpropagation to update the weights in the network.
+```
+
+I was curious of how different the implementations would be, so in a new chat I asked ChatGPT to again create a simple neuron and train it for NAND. This time I had it visualize the training process and save that animation as a gif. The training visualization can be seen below.
+
+![](https://github.com/Riley-Cox/ECE510/blob/main/challenge6/sigmoid_nand.gif)
+
+The animation shows the neuron being trained to realize the NAND function, the white dots are "1" and the black dot is "0" the heat map of red and blue shows the prediction of the value. The X and Y axis signify the two inputs.
+
 
 Getting ChatGPT to produce usable code in python was surprisingly easy, there were no mistakes made in any step of the process.
 
 The only mistake that was made was it initially wasn't using a sigmoid activation function, making the gif look very choppy. Asking it about the sigmoid function fixed that, as it was able to seemlessly add it in.
 
+The full transcript of how I acheived this output can be seen below.
+```
 
+Transcript: Single Neuron NAND Discussion
 
-The full transcript of how I acheived this output can be seen below
+You:
+> Can you implement a simple neuron with two inputs and a sigmoid activation function that can handle NAND and XOR
+
+Assistant:
+- Implemented a simple neuron with sigmoid activation.
+- Explained it can handle NAND but not XOR due to linear separability.
+
+You:
+> Can you modify this to also train NAND
+
+Assistant:
+- Updated the model to train a single sigmoid neuron for NAND using gradient descent.
+
+You:
+> Can you add an animated learning plot and save it as a .gif
+
+Assistant:
+- Added animation of the decision boundary over training epochs.
+- Saved it as 'sigmoid_nand.gif' using PillowWriter.
+
+You:
+> Can you modify it to try to train it for XOR, keeping it as a simple neuron
+
+Assistant:
+- Clarified that XOR is not linearly separable.
+- Implemented it for demonstration purposes.
+
+You:
+> Can we take snapshots every 50 epochs
+> Can we make the animation more smooth
+> Can we make it smoother
+> yes
+
+Assistant:
+- Applied refinements: adjusted snapshot interval and frame rate.
+- Enhanced resolution of contours for smoother animation.
+
+You:
+> How many neurons are in the original mlp model
+> For the single neuron perceptron, can we use PillowWriter instead of imagemagick
+> Can the single neuron model use the sigmoid function as activation
+> Can you edit the single neuron NAND model to have a sigmoid activation function
+
+Assistant:
+- Confirmed and applied requested changes:
+  - The model now uses sigmoid.
+  - Outputs a .gif using PillowWriter.
+
+You:
+> Can you show me the most recent iteration of the MLP XOR and NAND model you wrote
+> This doesn't have the XOR
+> 1
+
+Assistant:
+- Integrated XOR MLP model into the NAND script.
+- Now both train and animate side-by-side.
+
+```
 
 # Challenge 8
 ### Implementing a multi-layer feed-forward perceptron network. 
