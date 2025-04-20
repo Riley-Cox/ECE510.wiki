@@ -219,6 +219,69 @@ Assistant:
 - Now both train and animate side-by-side.
 
 ```
+# Challenge 7
+### Visualizing the learning process in a 2D plane
+
+For this challenge, I took the existing simple neuron implementation of the NAND function and had ChatGPT visualize the learning process in a 2D plane. It took a little encouraging to output the code, it simply told me it was possible to visualize it at first.
+
+The visualization can be seen below
+
+![](https://github.com/Riley-Cox/ECE510/blob/main/challenge7/nand_learning.gif)
+
+The transcript of how I got it to acheive this output can be seen below
+
+```
+Can we visualize the learning process in a 2D-plane by representing the neuron’s “line” that separates the space.
+ChatGPT said:
+
+Absolutely, we can visualize the learning process in a 2D plane by plotting the decision boundary of the neuron (a line) along with the data points. This is especially useful for functions like NAND where the data is linearly separable. For XOR, you’ll see that no straight line can perfectly separate the classes — which reinforces why a single-layer perceptron fails there.
+Here's how the visualization works:
+
+    The perceptron learns weights w1, w2, and a bias b.
+
+    The decision boundary is given by the line:
+    w1⋅x1+w2⋅x2+b=0
+    w1​⋅x1​+w2​⋅x2​+b=0
+
+    Solving for x2:
+    x2=−w1w2x1−bw2
+    x2​=−w2​w1​​x1​−w2​b​
+
+    We can plot this line over the range of x1 values.
+
+Would you like me to generate a Python script that:
+
+    Trains the perceptron on a logical function (e.g., NAND),
+
+    Plots the decision boundary during training (say every N epochs),
+
+    Shows how the line evolves?
+
+If yes, let me know if you're focusing on NAND or XOR or both, and whether you’d like to animate the learning or just show the final boundary.
+You said:
+yes
+ChatGPT said:
+
+Here's an animation that visualizes the learning process of a single-layer perceptron trained on the NAND function. It shows how the decision boundary (the blue dashed line) evolves over training epochs in a 2D space.
+
+Would you like me to export this as a video (MP4/GIF), or generate a similar one for XOR (just to visually show the challenge in separating the points linearly)? ​
+
+​
+You said:
+Can you edit the code to generate the visualization
+ChatGPT said:
+
+It looks like the animation couldn't be saved due to a connection issue, but no worries — here’s the full working Python code you can run locally to visualize the learning process of a perceptron on the NAND function: <Python code with added animation>
+
+🎯 What It Does:
+
+    Trains a perceptron on the NAND function.
+
+    Visualizes how the decision boundary (line) updates over epochs.
+
+    Saves it as a nand_learning.gif in the working directory.
+
+Let me know if you want a version for XOR, or one that plots loss over time too!
 
 # Challenge 8
 ### Implementing a multi-layer feed-forward perceptron network. 
