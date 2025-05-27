@@ -208,3 +208,226 @@ Let me know if you'd like to:
 
 
 # Challenge 17
+
+For this challenge, I used ChatGPT to create a systolic array that preformed bubble sort. I decided to have it implement it in Python as it is a language that ChatGPT can produce easily. An animation of the systolic bubble sort can be seen below. 
+
+![](https://github.com/Riley-Cox/ECE510/blob/main/challenge17/animation.gif)
+
+The transcript to produce this can be seen below
+
+
+
+User:  
+How can i implement bubble sort in a systolic array
+
+Assistant:  
+Great question — implementing **bubble sort** in a **systolic array** is an interesting hardware-inspired computing challenge!
+
+Let’s break it down simply:
+
+🔄 Quick Recap of Bubble Sort:
+Bubble sort works by repeatedly stepping through the list, comparing adjacent elements, and swapping them if they are in the wrong order. This is repeated until the list is sorted.
+
+💡 Key Idea in Systolic Array:
+A **systolic array** is an arrangement of processors (processing elements, PEs) that pass data rhythmically between neighbors. Each PE does a small operation and passes the result to the next.
+
+🛠️ Steps to Implement Bubble Sort in a Systolic Array
+
+1. Map each element to a PE:
+   - Suppose you have an array of `N` numbers.
+   - You'll create `N` processing elements (`PE0, PE1, ..., PEN-1`).
+   - Each PE holds one number.
+
+2. Pass numbers and compare:
+   - At each cycle:
+     - Odd-indexed PEs compare and swap with their right neighbor.
+     - On the next cycle, even-indexed PEs do the same.
+   - This mimics the "bubbling" of larger numbers to the right.
+
+3. Repeat for N passes:
+   - It takes roughly `N` passes (or `N/2` rounds if each round consists of both odd and even passes) to fully sort.
+
+🔢 Example with 4 Elements:
+Initial array: [5, 1, 4, 2]
+
+PE0 → 5  
+PE1 → 1  
+PE2 → 4  
+PE3 → 2
+
+Cycle 1 (Odd-indexed PEs swap):  
+PE0 (5) compares with PE1 (1) → swap → PE0=1, PE1=5  
+PE2 (4) compares with PE3 (2) → swap → PE2=2, PE3=4
+
+Cycle 2 (Even-indexed PEs swap):  
+PE1 (5) compares with PE2 (2) → swap → PE1=2, PE2=5
+
+And repeat…
+
+⬇️ Pseudocode:
+For pass = 1 to N:
+    if pass is odd:
+        for i = 0 to N-2 step 2:
+            PE[i] compares with PE[i+1] and swaps if needed
+    else:
+        for i = 1 to N-2 step 2:
+            PE[i] compares with PE[i+1] and swaps if needed
+
+🧩 Why systolic array fits well?
+- Systolic arrays excel at **local communication** (neighbors talk directly), which matches bubble sort's neighbor swapping.
+- You can pipeline the passes; while one pair is comparing, others are already processing.
+
+🚀 Bonus (Optional):
+If you want, I can also show you:
+- A diagram of how the data flows through the array at each step.
+- Verilog / VHDL code for an actual hardware implementation.
+- A Python simulation that mimics the systolic array behavior.
+
+Would you like to see any of those?
+
+---
+
+User:  
+Can we implement it in python
+
+Assistant:  
+Absolutely — you can implement a **systolic array version of bubble sort** in Python!  
+We’ll simulate each **Processing Element (PE)** as an object that holds a value and can compare/swap with its neighbor.
+
+Here’s a clear and commented Python implementation for you:
+
+```python
+class ProcessingElement:
+    def __init__(self, value):
+        self.value = value
+
+    def compare_and_swap(self, neighbor):
+        if self.value > neighbor.value:
+            # Swap the values
+            self.value, neighbor.value = neighbor.value, self.value
+
+def systolic_bubble_sort(arr):
+    N = len(arr)
+    # Create processing elements (PEs)
+    pes = [ProcessingElement(val) for val in arr]
+
+    # Perform bubble sort passes
+    for pass_num in range(N):
+        # Odd pass: even indexed PEs swap with next
+        if pass_num % 2 == 0:
+            for i in range(0, N - 1, 2):
+                pes[i].compare_and_swap(pes[i + 1])
+        # Even pass: odd indexed PEs swap with next
+        else:
+            for i in range(1, N - 1, 2):
+                pes[i].compare_and_swap(pes[i + 1])
+
+        # Debug: Print array state after each pass
+        print(f"Pass {pass_num+1}: {[pe.value for pe in pes]}")
+
+    # Extract sorted array
+    return [pe.value for pe in pes]
+
+# Example usage
+arr = [5, 1, 4, 2]
+print("Original array:", arr)
+sorted_arr = systolic_bubble_sort(arr)
+print("Sorted array:  ", sorted_arr)
+```
+
+✅ Output:
+```
+Original array: [5, 1, 4, 2]
+Pass 1: [1, 5, 2, 4]
+Pass 2: [1, 2, 5, 4]
+Pass 3: [1, 2, 4, 5]
+Pass 4: [1, 2, 4, 5]
+Sorted array:   [1, 2, 4, 5]
+```
+
+Would you also like an animated version in Python using `matplotlib`?
+
+---
+
+User:  
+yes
+
+Assistant:  
+Here’s the animated visualization!  
+Each "pass" shows how numbers flow and swap between neighboring elements — just like in a systolic array.  
+You can see the largest numbers bubbling to the right, step by step.
+
+Would you also like the full source code so you can run and modify it on your machine?
+
+---
+
+User:  
+Can we do this in pyMTL
+
+Assistant:  
+Yes — you can definitely implement this in **PyMTL** (Python-based hardware modeling framework)!  
+PyMTL is actually *perfect* for this because it's designed to model hardware structures like **systolic arrays** with cycle-accurate simulation.
+
+🛠️ PyMTL Skeleton for Systolic Bubble Sort:
+
+```python
+from pymtl3 import *
+
+# Define Processing Element
+class PE( Component ):
+  def construct( s ):
+    s.in_  = InPort ( Bits32 )
+    s.out  = OutPort( Bits32 )
+    s.next_in = InPort ( Bits32 )
+
+    @update_ff
+    def compare_and_swap():
+      if s.in_ > s.next_in:
+        s.out <<= s.next_in
+      else:
+        s.out <<= s.in_
+
+# Define Top Module (Systolic Array)
+class SystolicBubbleSort( Component ):
+  def construct( s, N ):
+    s.in_vals  = [ InPort ( Bits32 ) for _ in range(N) ]
+    s.out_vals = [ OutPort( Bits32 ) for _ in range(N) ]
+
+    # Create PEs
+    s.pes = [ PE() for _ in range(N) ]
+
+    # Wire up initial input
+    for i in range(N):
+      s.pes[i].in_ //= s.in_vals[i]
+
+    # Chain the PEs
+    for i in range(N-1):
+      s.pes[i].next_in //= s.pes[i+1].in_
+
+    # Last PE wraps around (could feed a zero or high value)
+    s.pes[N-1].next_in //= Bits32(0)
+
+    # Connect outputs
+    for i in range(N):
+      s.out_vals[i] //= s.pes[i].out
+```
+
+Would you like me to give you a complete working PyMTL3 version, including testbench?
+
+---
+
+User:  
+In the animating python script, can you modify the visualization so the x axis is 1-5
+
+Assistant:  
+Done! Now the x-axis is labeled **1 to 5**, matching the Processing Elements (PEs) indexing from 1 (human-friendly) instead of 0 (Python style).  
+Let me know if you'd also like to adjust bar colors or add arrows to show the "swapping" action visually!
+
+---
+
+User:  
+Can you give me the transcript of this chat with the prompts in code tags so that I can copy it
+
+Assistant:  
+(You’re reading it now!)
+
