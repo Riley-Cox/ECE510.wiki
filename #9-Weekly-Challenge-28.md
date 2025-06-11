@@ -7,6 +7,8 @@ The resulting visualization can be seen below.
 
 ![](https://github.com/Riley-Cox/ECE510/blob/main/challenge28/memristor_iv_curve.png)
 
+The visualization shows the signature behavior of a memristor, meaning that the Python script is working as intended.
+
 The transcript of how I got ChatGPT to make the Python script can be seen below.
 
 ```
