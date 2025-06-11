@@ -1,11 +1,21 @@
 # Speeding up document parsing and text extraction
 The project idea that I landed on was analyzing a document parser/text extractor workload and benchmarking it to discover its bottlenecks with the hope of being able to model that area in hardware to improve workload performance. The specific workload I will be using for this project is [LayoutParser](https://github.com/Layout-Parser/layout-parser).
 
+It took some time to get everything set up for LayoutParser, having to create a conda environment and going through some loopholes to download old versions of python packages, I got it able to run. I asked ChatGPT to create me a simple python script that will use LayoutParser to take an image, run it through LayoutParser, and save the resulting image. ChatGPT preformed this task with ease, and the result I got was the image I gave the script with borders around sections of text. 
+
+After having some fun with LayoutParser and ChatGPT, I then asked ChatGPT that I would like a python script that will benchmark LayoutParser so that I can find out what its biggest bottleneck is. Once again, ChatGPT wrote the script with ease. It gave me a python script that took a test image and gave me the time it took for each part of LayoutParser. According to the benchmark, the results of which can be seen below, show that the OCR is the largest bottleneck. With these results I think I have a clear path forward.
+
+[Put bottleneck results here]
+
 After doing some benchmarking, profiling, and asking ChatGPT I decided to move from accelerating LayoutParser to accelerating [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR). I decided that LayoutParser was too big of a workload to try to accelerate, it seemed a little more reasonable to accelerate an OCR, which is one part of LayoutParser. PaddleOCR is a newer, faster, more lightweight OCR. 
 
 After asking ChatGPT is accerlating PaddleOCR by moving it into hardware via ASIC, it told me that it was definitely a reasonable goal.
 
 # PaddleOCR Benchmarking and Profiling
+Like how I did with LayoutParser, I asked ChatGPT to create a python script that could benchmark PaddleOCR and show me which part of PaddleOCR is the largest bottleneck. After knowing the bottleneck I'll use ChatGPT to research how to accelerate it. 
 
+The script that ChatGPT gave me shows that the largest bottlenecks for PaddleOCR are the text detection stage and the text recognition stage. Interestingly, these two stages take a really long time, about 14 seconds each. Which is way longer than the OCR that LayoutParser used. This might be because I'm not using a CPU not a GPU and I ran the script on Mac. ChatGPT tells me that these results could still be accurate and that it makes sense that the largest bottlenecks are the text detection and text recognition stages. 
+
+As for accelerating PaddleOCR, I think it makes most sense to choose one of the two and focus on that rather than trying to accelerate both stages. 
 
 
