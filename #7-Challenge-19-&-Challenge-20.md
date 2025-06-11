@@ -429,6 +429,7 @@ I_4 = 0.000125 + 0.0003 + 0.00035 + 0.001 = \boxed{1.775\ \text{mA}}
 | `I(Vmeas3)` | 0.00165              | 1.65 mA |
 | `I(Vmeas4)` | 0.001775             | 1.775 mA |
 
+# Some Extra Work
 
 I also created a python script that visualizes the crossbar with conductance heatmap and expected vs actual graphs. 
 
