@@ -1,3 +1,4 @@
+# Challenge 25
 For this challenge, we were tasked with creating a SPI module in verilog and python and communicate between the two using cocotb.
 
 This challenge was pretty straight forward and acted as a way for me to get comfortable with cocotb. That said, it did take some time to get it up and running. I found that ChatGPT struggled making a working version and only was able to get the correct data once we slimmed the modules down.
