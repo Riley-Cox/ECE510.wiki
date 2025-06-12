@@ -5,7 +5,7 @@ It took some time to get everything set up for LayoutParser, having to create a 
 
 After having some fun with LayoutParser and ChatGPT, I then asked ChatGPT that I would like a python script that will benchmark LayoutParser so that I can find out what its biggest bottleneck is. Once again, ChatGPT wrote the script with ease. It gave me a python script that took a test image and gave me the time it took for each part of LayoutParser. According to the benchmark, the results of which can be seen below, show that the OCR is the largest bottleneck. With these results I think I have a clear path forward.
 
-[Put bottleneck results here]
+### [Put bottleneck results here] 
 
 After doing some benchmarking, profiling, and asking ChatGPT I decided to move from accelerating LayoutParser to accelerating [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR). I decided that LayoutParser was too big of a workload to try to accelerate, it seemed a little more reasonable to accelerate an OCR, which is one part of LayoutParser. PaddleOCR is a newer, faster, more lightweight OCR. 
 
@@ -16,13 +16,21 @@ Like how I did with LayoutParser, I asked ChatGPT to create a python script that
 
 The script that ChatGPT gave me shows that the largest bottlenecks for PaddleOCR are the text detection stage and the text recognition stage. Interestingly, these two stages take a really long time, about 14 seconds each. Which is way longer than the OCR that LayoutParser used. This might be because I'm not using a CPU not a GPU and I ran the script on Mac. ChatGPT tells me that these results could still be accurate and that it makes sense that the largest bottlenecks are the text detection and text recognition stages. 
 
-[Insert PaddleOCR benchmarking]
+### [Insert PaddleOCR benchmarking] 
 
 I was curious about what part of the python script is taking up most of the computation time, it was mentioned in class that snakeviz is a good way to visualize the time spent in each function call. I asked ChatGPT to profile PaddleOCR using snakeviz to visualize it. The results, which can be seen below, show that the majority of the time spent running the script is spent in PaddleOCR's own library PaddlePaddle. I think this is a good thing, as it's not spending most of its time in really large well optimized library that I know of. 
 
+### [Insert image of PaddleOCR profiling] 
+
 As for accelerating PaddleOCR, I think it makes most sense to choose one of the two and focus on that rather than trying to accelerate both stages. 
 
-Because of that, I decided to focus on accelerating PaddleOCR by offloading the text detection stage onto hardware. Specifically, I told ChatGPT "I want to create a hardware accelerator for PaddleOCR by offloading the text detection stage onto hardware via ASIC" and in response it reassured me that this was a great project idea and that it was "totally achievable". It then asked if I wanted a project roadmap, to which I said yes. It laid out to me a nice looking seemingly detailed roadmap of milestones for this project. 
+Because of that, I decided to focus on accelerating PaddleOCR by offloading the text detection stage onto hardware. Specifically, I told ChatGPT "I want to create a hardware accelerator for PaddleOCR by offloading the text detection stage onto hardware via ASIC" and in response it reassured me that this was a great project idea and that it was "totally achievable". It then asked if I wanted a project roadmap, to which I said yes. It laid out to me a nice looking seemingly detailed roadmap of milestones for this project. The roadmap can be seen below.
+
+### [Insert image of roadmap here]  
+
+I asked ChatGPT what it recommends to be the first step towards completing the project. It responded with creating the CNN+ReLU layer, that is, creating a Convolutional neural network with a ReLU activation. Jumping into this with not much knowledge on neural networks or AI workloads, I said okay let's do it. ChatGPT proceeded to generate a SystemVerilog module of a CNN+ReLU layer. Because I don't want to blindly accept this as a working module and have it bite me later down the road, I then asked ChatGPT to generate a testbench that will test the CNN+ReLU module for funtionality.
+
+
 
 
 
