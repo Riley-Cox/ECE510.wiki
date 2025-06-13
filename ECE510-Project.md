@@ -28,7 +28,9 @@ Because of that, I decided to focus on accelerating PaddleOCR by offloading the 
 
 ### [Insert image of roadmap here]  
 
-I asked ChatGPT what it recommends to be the first step towards completing the project. It responded with creating the CNN+ReLU layer, that is, creating a Convolutional neural network with a ReLU activation. Jumping into this with not much knowledge on neural networks or AI workloads, I said okay let's do it. ChatGPT proceeded to generate a SystemVerilog module of a CNN+ReLU layer. Because I don't want to blindly accept this as a working module and have it bite me later down the road, I then asked ChatGPT to generate a testbench that will test the CNN+ReLU module for funtionality.
+I asked ChatGPT what it recommends to be the first step towards completing the project. It responded with creating the CNN+ReLU layer, that is, creating a Convolutional neural network with a ReLU activation. Jumping into this with not much knowledge on neural networks or AI workloads, I said okay let's do it. ChatGPT proceeded to generate a SystemVerilog module of a CNN+ReLU layer. Because I don't want to blindly accept this as a working module and have it bite me later down the road, I then asked ChatGPT to generate a testbench that will test the CNN+ReLU module for functionality.
+
+
 
 
 
