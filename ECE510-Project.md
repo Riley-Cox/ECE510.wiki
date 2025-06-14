@@ -30,6 +30,7 @@ ChatGPT also gave me a list of different ways I could speed up PaddleOCR, but I 
 
 I also asked ChatGPT if it could give me an overview of all the pieces of PaddleOCR and how they fit together, it gave me a pretty nice looking and easy to understand overview which can be seen below 
 
+```
 Input Image
     ↓
 [1] Preprocessing
@@ -53,7 +54,7 @@ Input Image
     - Decode predictions, filter by confidence
     ↓
 Final Output: List of text strings with coordinates
-
+```
 
 I was curious about what part of the python script is taking up most of the computation time, it was mentioned in class that snakeviz is a good way to visualize the time spent in each function call. I asked ChatGPT to profile PaddleOCR using snakeviz and line_profiler to be able to profile detection time and recognition time separately to visualize it. ChatGPT was easily able to give me a python script, using the libraries I wanted, with instructions on how to run it. The results, which can be seen below, show that the majority of the time spent running the script is spent in PaddleOCR's own library PaddlePaddle. I think this is a good thing, as it's not spending most of its time in really large well optimized library that I know of. 
 
@@ -67,9 +68,23 @@ Because of that, I decided to focus on accelerating PaddleOCR by offloading the 
 
 # Building PaddleOCR Accelerator
 
-I asked ChatGPT what it recommends to be the first step towards completing the project. It responded with creating the CNN+ReLU layer, that is, creating a Convolutional neural network with a ReLU activation. Jumping into this with not much knowledge on neural networks or AI workloads, I said okay let's do it. ChatGPT proceeded to generate a SystemVerilog module of a CNN+ReLU layer. Because I don't want to blindly accept this as a working module and have it bite me later down the road, I then asked ChatGPT to generate a testbench that will test the CNN+ReLU module for functionality. I also asked ChatGPT if the CNN design was a good design for what I am trying to achieve and it told me that it was a great design, so that helps me believe I am on the right track. 
+I asked ChatGPT what it recommends to be the first step towards completing the project. It responded with creating the CNN+ReLU layer, that is, creating a Convolutional neural network with a ReLU activation. Specifically, it advised me to start simple and build a 3x3 CNN with 1 input and 1 output and to use parallel MACs. ChatGPT asked if I wanted to this this simple CNN module, I said yes and it proceeded to generate a CNN module that I was able to copy and paste into my environment. 
 
+I was also curious to see if it could also generate the same module in pyMTL since that was something that was mentioned in class and if it could help simplify and speed things up then I wanted to try it out.
 
+It was able to generate a pyMTL script, but I kept running into trouble; a lot of errors and warnings. As someone that doesn't have a lot of python experience, I relied on ChatGPT to try and fix these errors. I tried to show ChatGPT the errors, but even with a lot of iterations I was never able to make the pyMTL script to run. Because of this I decided to stick to SystemVerilog, as I have experience with it so I will be able to guide ChatGPT a little better.  
+
+Jumping into this with not much knowledge on neural networks or AI workloads, I said okay let's do it. ChatGPT proceeded to generate a simple SystemVerilog module of a CNN layer. Because I don't want to blindly accept this as a working module and have it bite me later down the road, I then asked ChatGPT to generate a testbench that will test the CNN module for functionality. I also asked ChatGPT if the CNN design was a good design for what I am trying to achieve and it told me that it was a great design, so that helps me believe I am on the right track. 
+
+While not a in depth verification testbench, it was still able to show that the module that ChatGPT generated required some work to actually work. This actually took a long time to fix, I tried to see if ChatGPT could see the issue itself and fix it but it had a really hard time fixing it. It eventually found the issue in the testbench, the issue being not correctly asserted valid signals on clock edges.
+
+One interesting thing I noticed is that in the testbench, ChatGPT is having the testbench assert signals on the positive edge of the clock while also trying to read signals on the positive edge of the clock. When I asked about this, because I learned that you should use opposite clock edges, ChatGPT strongly warned me against ever doing that. Just an interesting HDL design choice I noticed.
+
+With this fix, I now get the output that ChatGPT expects the module to get. With this module fixed, the next step that ChatGPT recommends is adding ReLU. It seems like a simple addtion as its really only a couple lines. So now when I do my MAC, I add my bias and check that it is greater than zero. If I have a negative number, the result is set to zero, and if the MAC is greater than zero then the result is the MAC.
+
+After adding this addition to the module, I had ChatGPT modify the testbench to include some negative values to see if it properly goes to zero and it does.
+
+According to ChatGPT the next step would be to expand the CNN to support multi-channels. This includes, 3 input channels (for RGB), seperate kernels per input channel, with one accumulated result.
 
 
 
