@@ -12,7 +12,7 @@ After having some fun with LayoutParser and ChatGPT, I then asked ChatGPT that I
 
 After doing some benchmarking, profiling, and asking ChatGPT I decided to move from accelerating LayoutParser to accelerating [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR). I decided that LayoutParser was too big of a workload to try to accelerate, it seemed a little more reasonable to accelerate an OCR, which is one part of LayoutParser. PaddleOCR is a newer, faster, more lightweight OCR. 
 
-After asking ChatGPT is accerlating PaddleOCR by moving it into hardware via ASIC, it told me that it was definitely a reasonable goal.
+After asking ChatGPT is accerlating PaddleOCR by moving it into hardware via ASIC, it told me that it was definitely a reasonable goal. To be very sure of myself so I didn't go down another route that ultimately won't work, I asked ChatGPT for a comparison of different OCR's. It compared the three most popular open-source OCR libraries: PaddleOCR, Tesseract, and EasyOCR. It highlights the strengths of PaddleOCR being its high accuracy and ability to handle complex layouts.
 
 # PaddleOCR Benchmarking and Profiling
 Like how I did with LayoutParser, I asked ChatGPT to create a python script that could benchmark PaddleOCR and show me which part of PaddleOCR is the largest bottleneck. After knowing the bottleneck I'll use ChatGPT to research how to accelerate it. 
@@ -24,11 +24,38 @@ The script that ChatGPT gave me shows that the largest bottlenecks for PaddleOCR
 * **Image Size/Resolution**: If the image is large or has high resolution, it can impact the speed of both PaddleOCR and Tesseract. PaddleOCR's models are typically slower on larger images due to the increased computation.
 * **Default Model Configuration**: PaddleOCR may be using a heavier, more accurate model, while Tesseract might be using a simpler and faster engine. You could try using a lighter model in PaddleOCR.
 
-
+ChatGPT also gave me a list of different ways I could speed up PaddleOCR, but I opted to not do any modifications and keep PaddleOCR the same as when I installed it.
 
 ### [Insert PaddleOCR benchmarking] 
 
-I was curious about what part of the python script is taking up most of the computation time, it was mentioned in class that snakeviz is a good way to visualize the time spent in each function call. I asked ChatGPT to profile PaddleOCR using snakeviz to visualize it. The results, which can be seen below, show that the majority of the time spent running the script is spent in PaddleOCR's own library PaddlePaddle. I think this is a good thing, as it's not spending most of its time in really large well optimized library that I know of. 
+I also asked ChatGPT if it could give me an overview of all the pieces of PaddleOCR and how they fit together, it gave me a pretty nice looking and easy to understand overview which can be seen below 
+
+Input Image
+    ↓
+[1] Preprocessing
+    Libraries: OpenCV, NumPy, imgaug/albumentations
+    - Resize, normalize, augment
+    ↓
+[2] Text Detection Model (e.g., DBNet)
+    Library: PaddlePaddle
+    - Detect text boxes
+    ↓
+[3] Text Box Refinement
+    Library: OpenCV, NumPy
+    - Sort boxes, crop them, correct orientation
+    ↓
+[4] Text Recognition Model (e.g., CRNN, SRN, ViT)
+    Library: PaddlePaddle
+    - Recognize text from cropped image
+    ↓
+[5] Post-Processing
+    Libraries: NumPy, custom scripts
+    - Decode predictions, filter by confidence
+    ↓
+Final Output: List of text strings with coordinates
+
+
+I was curious about what part of the python script is taking up most of the computation time, it was mentioned in class that snakeviz is a good way to visualize the time spent in each function call. I asked ChatGPT to profile PaddleOCR using snakeviz and line_profiler to be able to profile detection time and recognition time separately to visualize it. ChatGPT was easily able to give me a python script, using the libraries I wanted, with instructions on how to run it. The results, which can be seen below, show that the majority of the time spent running the script is spent in PaddleOCR's own library PaddlePaddle. I think this is a good thing, as it's not spending most of its time in really large well optimized library that I know of. 
 
 ### [Insert image of PaddleOCR profiling] 
 
