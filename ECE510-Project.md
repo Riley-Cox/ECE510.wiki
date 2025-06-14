@@ -1,3 +1,6 @@
+# ECE 510 Project Wiki Introduction
+Welcome to my project wiki page. This wiki page will mainly be written in an informal blog style as I progress through my project. I will be talking about my thoughts about certain aspects of the project, what I think is working and not working. I'll be documenting any achievements large and small, as well as any setbacks I experience. The work done in this project relied heavily on the use of an LLM, in this case ChatGPT. The LLM was used for profiling, module designs, and test bench designs. I attempted to modify code by myself as little as possible to see how far just using an LLM like ChatGPT could take me.
+
 # Speeding up document parsing and text extraction
 The project idea that I landed on was analyzing a document parser/text extractor workload and benchmarking it to discover its bottlenecks with the hope of being able to model that area in hardware to improve workload performance. The specific workload I will be using for this project is [LayoutParser](https://github.com/Layout-Parser/layout-parser).
 
@@ -14,7 +17,14 @@ After asking ChatGPT is accerlating PaddleOCR by moving it into hardware via ASI
 # PaddleOCR Benchmarking and Profiling
 Like how I did with LayoutParser, I asked ChatGPT to create a python script that could benchmark PaddleOCR and show me which part of PaddleOCR is the largest bottleneck. After knowing the bottleneck I'll use ChatGPT to research how to accelerate it. 
 
-The script that ChatGPT gave me shows that the largest bottlenecks for PaddleOCR are the text detection stage and the text recognition stage. Interestingly, these two stages take a really long time, about 14 seconds each. Which is way longer than the OCR that LayoutParser used. This might be because I'm not using a CPU not a GPU and I ran the script on Mac. ChatGPT tells me that these results could still be accurate and that it makes sense that the largest bottlenecks are the text detection and text recognition stages. 
+The script that ChatGPT gave me shows that the largest bottlenecks for PaddleOCR are the text detection stage and the text recognition stage. Interestingly, these two stages take a really long time, about 14 seconds each. Which is way longer than the OCR that LayoutParser used. This might be because I'm not using a CPU not a GPU and I ran the script on Mac. ChatGPT tells me that these results could still be accurate and that it makes sense that the largest bottlenecks are the text detection and text recognition stages. I asked it specifically why would it be the case that PaddleOCR would be so much slower than what I saw in Tesseract in LayoutParser. It responds a list of 4 different reasons as to why it seems to be so much slower:
+
+* **Model Complexity**: PaddleOCR generally uses more complex models for text detection and recognition, which can result in slower processing time compared to the simpler, more optimized Tesseract. 
+* **GPU vs. CPU**: PaddleOCR is optimized for GPU acceleration, and running it on a CPU will significantly slow it down. On the other hand, Tesseract might be more optimized for CPU execution.
+* **Image Size/Resolution**: If the image is large or has high resolution, it can impact the speed of both PaddleOCR and Tesseract. PaddleOCR's models are typically slower on larger images due to the increased computation.
+* **Default Model Configuration**: PaddleOCR may be using a heavier, more accurate model, while Tesseract might be using a simpler and faster engine. You could try using a lighter model in PaddleOCR.
+
+
 
 ### [Insert PaddleOCR benchmarking] 
 
@@ -28,7 +38,11 @@ Because of that, I decided to focus on accelerating PaddleOCR by offloading the 
 
 ### [Insert image of roadmap here]  
 
-I asked ChatGPT what it recommends to be the first step towards completing the project. It responded with creating the CNN+ReLU layer, that is, creating a Convolutional neural network with a ReLU activation. Jumping into this with not much knowledge on neural networks or AI workloads, I said okay let's do it. ChatGPT proceeded to generate a SystemVerilog module of a CNN+ReLU layer. Because I don't want to blindly accept this as a working module and have it bite me later down the road, I then asked ChatGPT to generate a testbench that will test the CNN+ReLU module for functionality.
+# Building PaddleOCR Accelerator
+
+I asked ChatGPT what it recommends to be the first step towards completing the project. It responded with creating the CNN+ReLU layer, that is, creating a Convolutional neural network with a ReLU activation. Jumping into this with not much knowledge on neural networks or AI workloads, I said okay let's do it. ChatGPT proceeded to generate a SystemVerilog module of a CNN+ReLU layer. Because I don't want to blindly accept this as a working module and have it bite me later down the road, I then asked ChatGPT to generate a testbench that will test the CNN+ReLU module for functionality. I also asked ChatGPT if the CNN design was a good design for what I am trying to achieve and it told me that it was a great design, so that helps me believe I am on the right track. 
+
+
 
 
 
