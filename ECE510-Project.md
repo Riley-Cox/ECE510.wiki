@@ -141,7 +141,9 @@ This issue in maxpool also unearthed issues in the CNN module.
 
 Around the time of getting this integration up and running I realized that I was running into a lot of issues that were really slowing me down and hindering my progress. I decided to try and scale back my initial goal. My new goal is to instead accelerate the text detection stage of PaddleOCR by putting the CNN into hardware.
 
+## Scaling Up 
 
+The first step of getting back on track was to increase the number of layers and increase the image size.
 
 
 
