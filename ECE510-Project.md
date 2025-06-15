@@ -117,8 +117,25 @@ With the correct check in the loop, I now get the correct outputs. Once more I a
 
 ## Building a Max Pooling Module
 
+Once again ChatGPT was able to create the max pooling module with ease, and once again I had it create a testbench for the module. 
 
+Running the testbench produced all x's as my outputs. I told ChatGPT about this issue and it suggested that we add in a ready signal for when the data is guaranteed to be valid. I agreed and told it to generate this new version. Now when I run the testbench, 2 of the outputs are numbers while the other 2 are still x. 
 
+This module doesn't seem to want to work, no matter how long I spend trying to fix the issues in this module, the issue either remains or a new one pops up. 
+
+After a very long back and forth with ChatGPT, spanning multiple chats, and many iterations of the maxpool module I was able to finally see the issue. It was a small issue that even when presented with the code ChatGPT could not find it. Really the only reason I was able to find it was by narrowing down the potential cause of the problem and then start changing lines one by one and seeing how they effect the outputs. The cause of this headache of an issue was due to a check being i > 1 rather than i >= 1. 
+
+Now with the maxpool module seeming to show good results from the test bench, it is time to connect this to the rest of the modules.
+
+## Connecting the Three Modules Together
+
+The connection of the maxpool module into the rest of the project should be pretty straight forward, just like the window module I can just use a generate block to instantiate the maxpool module and feed the output of the CNN to the input of the maxpool modules.
+
+With the module connected correctly, I asked ChatGPT to generate a testbench that will test this iteration of window->CNN->maxpool.
+
+And once again, running the testbenhch has unearthed an issue with the implementation. This issue was due to an array being unpacked, but ChatGPT was trying to perform an operation on it that required it to be a packed array. 
+
+That wasn't the only fix that needed to be done, its also unearthed more problems with the maxpool module. 
 
 
 
