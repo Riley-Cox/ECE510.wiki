@@ -96,9 +96,11 @@ After testing the multi-channel CNN and verifying that I was getting the correct
 
 Once again, ChatGPT did not generate a fully functional module on the first try. I asked how many outputs I should see when running the testbench, and it responds with 9 outputs. Well, I was seeing a lot more than 9 outputs. I notified ChatGPT of this and it was convinced that the module wasn't properly tracking row boundaries. So I had it regenerate the window module to include the row boundaries. 
 
-After verifying the window stream module is working, ChatGPT recommended the next step to be connecting the two modules and verifying the connection is good. It was able to generate a module that instantiates the two modules it made with the outputs of the window stream module feeding into the CNN module.
+After verifying the window module is working, ChatGPT recommended the next step to be connecting the two modules and verifying the connection is good. It was able to generate a module that instantiates the two modules it made with the outputs of the window module feeding into the CNN module.
  
+With the wrapper module and testbench made, I simulated it and did not get promising results. What I was getting was all 0's while ChatGPT said I should be seeing 6. After doing some digging with some debug print statements, it turns out the kernel it gave me was set up incorrectly. Luckily all I had to do was swap a few values and I proceeded to get the 6 that I should've gotten.
 
+With this working, the next step that was recommended to me was to add multi-channel streaming input. This requires me to use a window module for each input of the CNN. For this I would just need to use a generate block when instantiating it and connect the ports correctly. Something which ChatGPT was able to do in a matter of seconds. 
 
 
 
