@@ -135,7 +135,15 @@ With the module connected correctly, I asked ChatGPT to generate a testbench tha
 
 And once again, running the testbenhch has unearthed an issue with the implementation. This issue was due to an array being unpacked, but ChatGPT was trying to perform an operation on it that required it to be a packed array. 
 
-That wasn't the only fix that needed to be done, its also unearthed more problems with the maxpool module. 
+That wasn't the only fix that needed to be done, its also unearthed more problems with the maxpool module. The maxpool module was only outputting one value for all inputs. It wasn't properly outputting the next max value. The issue that I found was another conditional statement that ChatGPT incorrectly used, and this statement caused the module to function incorrectly.
+
+This issue in maxpool also unearthed issues in the CNN module. 
+
+Around the time of getting this integration up and running I realized that I was running into a lot of issues that were really slowing me down and hindering my progress. I decided to try and scale back my initial goal. My new goal is to instead accelerate the text detection stage of PaddleOCR by putting the CNN into hardware.
+
+
+
+
 
 
 
