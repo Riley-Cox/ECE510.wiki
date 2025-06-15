@@ -100,10 +100,25 @@ After testing the multi-channel CNN and verifying that I was getting the correct
 Once again, ChatGPT did not generate a fully functional module on the first try. I asked how many outputs I should see when running the testbench, and it responds with 9 outputs. Well, I was seeing a lot more than 9 outputs. I notified ChatGPT of this and it was convinced that the module wasn't properly tracking row boundaries. So I had it regenerate the window module to include the row boundaries. 
 
 After verifying the window module is working, ChatGPT recommended the next step to be connecting the two modules and verifying the connection is good. It was able to generate a module that instantiates the two modules it made with the outputs of the window module feeding into the CNN module.
+
+## Putting The Window Module and CNN Module Together
  
 With the wrapper module and testbench made, I simulated it and did not get promising results. What I was getting was all 0's while ChatGPT said I should be seeing 6. After doing some digging with some debug print statements, it turns out the kernel it gave me was set up incorrectly. Luckily all I had to do was swap a few values and I proceeded to get the 6 that I should've gotten.
 
-With this working, the next step that was recommended to me was to add multi-channel streaming input. This requires me to use a window module for each input of the CNN. For this I would just need to use a generate block when instantiating it and connect the ports correctly. Something which ChatGPT was able to do in a matter of seconds. 
+With this working, the next step that was recommended to me was to add multi-channel streaming input. This requires me to use a window module for each input of the CNN. For this I would just need to use a generate block when instantiating it and connect the ports correctly. Something which ChatGPT was able to do in a matter of seconds. There were a few small problems, some of which were problems that had been fixed before and were re-introduced. I asked ChatGPT to fix these issues and to remember for future iterations.
+
+Once those fixes were generated into the I checked my outputs against the expected outputs that ChatGPT gave me and they all matched. This means that I have a multi-channel streaming CNN. I still only have one output though, so now I need to add the ability to have multiple outputs. I, of course, am making this parameterized so that I will be able to easily scale this up in the future.
+
+With the addition of multiple outputs, it is becoming clear that ChatGPT takes multiple iterations to generate a working module. With each module iteration, one or two or more problems are created which means I have to spend most of my time trying to guide ChatGPT to find the issue. After spending a lot more time than this should've taken trying to fix the issues, we were finally able to figure them out. The arrays that were created because of the multiple output implementation were being declared correctly causing loops to try and index out of bounds.
+
+And then some more work went into finding the next issue, which came from the user (me) this time. This was from a copy&paste error where some of the text got cut off so I wrote it back but in a for loop wrote 0 < OUTPUTS instead of i < OUTPUTS. Oops.
+
+With the correct check in the loop, I now get the correct outputs. Once more I ask ChatGPT what it recommends for the next step. Its response is a max pooling module.
+
+## Building a Max Pooling Module
+
+
+
 
 
 
