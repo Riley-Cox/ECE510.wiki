@@ -159,6 +159,12 @@ The issue still persisted, after some debugging it was found that the kernel I w
 
 After talking to ChatGPT about this issue, it recommended that I download PaddleOCR's weights and biases.
 
+This became another large setback, no matter how many times or how many different ways. I remain unable to download the correct weights and biases for PaddleOCR. Just so I can have something to show for, I asked ChatGPT to create for me a test weight file just so I can get through the simulation. 
+
+With the new weights for the 6th layer, I had ChatGPT re-generate the testbench. This time the testbench will take in a 640x640 pixel rgb mem file, along with mem files for the kernels and biases. The 6 layer CNN will perform the convolutions on the image file, give me the results, and also give me the average inference time. Note that this is in simulation, so not actually comparable to hardware performance.
+
+## Results
+
 
 
 
