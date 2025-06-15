@@ -145,6 +145,22 @@ Around the time of getting this integration up and running I realized that I was
 
 The first step of getting back on track was to increase the number of layers and increase the image size.
 
+The first of those that I decided to focus on was increasing the number of layers. After talking to ChatGPT about how I should go about this, it suggested that I don't use the maxpool module and just connect the instances as such: window->CNN->window->CNN ...
+
+So I asked ChatGPT, "For the purpose of trying to accelerate the text detection stage of PaddleOCR by moving its CNN stage to hardware, how many layers of CNNS do I need?" ChatGPT's response was "For the purpose of this project, having a 6 stage CNN is effective for the purpose of accelerating the text detection stag of PaddleOCR."
+
+With the answer from ChatGPT, I felt confident that this is the avenue that we should pursue. I modified the wrapper module so that we didn't have to use the maxpool module in the design. 
+
+With the six layer CNN I asked ChatGPT to generate a testbench for me to use, and when running the testbench I encountered errors of later layers not having enough inputs resulting in the outputs of the last stage being all x.
+
+I tried to fix the issue by increasing the image size, now we are performing the convolutions on a 640x640 rgb pixel image. 
+
+The issue still persisted, after some debugging it was found that the kernel I was using for my 6th layer CNN did not have enough values in it causing the result to be x.
+
+After talking to ChatGPT about this issue, it recommended that I download PaddleOCR's weights and biases.
+
+
+
 
 
 
