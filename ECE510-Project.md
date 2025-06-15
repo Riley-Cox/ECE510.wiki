@@ -68,6 +68,8 @@ Because of that, I decided to focus on accelerating PaddleOCR by offloading the 
 
 # Building PaddleOCR Accelerator
 
+## Building the CNN+ReLU Module
+
 I asked ChatGPT what it recommends to be the first step towards completing the project. It responded with creating the CNN+ReLU layer, that is, creating a Convolutional neural network with a ReLU activation. Specifically, it advised me to start simple and build a 3x3 CNN with 1 input and 1 output and to use parallel MACs. ChatGPT asked if I wanted to this this simple CNN module, I said yes and it proceeded to generate a CNN module that I was able to copy and paste into my environment. 
 
 I was also curious to see if it could also generate the same module in pyMTL since that was something that was mentioned in class and if it could help simplify and speed things up then I wanted to try it out.
@@ -87,6 +89,15 @@ After adding this addition to the module, I had ChatGPT modify the testbench to 
 According to ChatGPT the next step would be to expand the CNN to support multi-channels. This includes, 3 input channels (for RGB), seperate kernels per input channel, with one accumulated result.
 
 ChatGPT gave me the additions that would need to happen to get the multi-channel support implemented. Because of the restriction I gave myself at the start of this project, I had ChatGPT regenerate the CNN module with the additions needed. After the module had been generated, I could see an issue with the code almost immediately upon first glance. It created an always_ff block that was mixing blocking and non-blocking assignments. This could lead to an issue, so I notified ChatGPT of this and it agreed that it could cause an issue and decided that the best way to go about it was to put the MAC logic inside an always_comb block and register the output.
+
+## Building a Window Streaming Module
+
+After testing the multi-channel CNN and verifying that I was getting the correct output, I once again asked ChatGPT what it recommends the next step to be. It told me that for most practical and scalable CNN designs, it recommends adding streaming support. Adding streaming support would allow the CNN to slide across an image by having streaming modules to slide a 3x3 windows across the image and feeding it to the CNN. It offered to generate the streaming module with a testbench to verify its functionality, I told it I would like to see it.
+
+Once again, ChatGPT did not generate a fully functional module on the first try. I asked how many outputs I should see when running the testbench, and it responds with 9 outputs. Well, I was seeing a lot more than 9 outputs. I notified ChatGPT of this and it was convinced that the module wasn't properly tracking row boundaries. So I had it regenerate the window module to include the row boundaries. 
+
+After verifying the window stream module is working, ChatGPT recommended the next step to be connecting the two modules and verifying the connection is good. It was able to generate a module that instantiates the two modules it made with the outputs of the window stream module feeding into the CNN module.
+ 
 
 
 
