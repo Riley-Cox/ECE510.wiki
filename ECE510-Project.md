@@ -165,8 +165,15 @@ With the new weights for the 6th layer, I had ChatGPT re-generate the testbench.
 
 ## Results
 
+In simulation, my average inference time is 0.03 ms. This is a massive reduction from the inference seen when running PaddleOCR's text detection stage. Though this is not a truly fair comparison as my design is only utilizing 6 CNN layers while PaddleOCR utilizes anywhere from 15 to 30 layers. This design also never made it to the synthesis level, something that my project needs to be considered successful. The results of the testbench can be seen below.
 
+## Future
 
+I believe that my design has the potential to be a successful accelerator, I just wasn't able to get it there. Future work that I would like to work on includes: increasing the amount of CNN layers to match PaddleOCR's, parameterizing the image size so that I can feed it many different sized images, and of course, synthesizing the design down to the ASIC level and doing a truly fair comparison to PaddleOCR.
+
+## Reflection
+
+Many mistakes were made during the time spent on this project. A harmful trend that I continuously made was asking ChatGPT if my design was a good one. ChatGPT tends to agree with you when you propose a question like that and it was because of this I believed that I was progressing the right direction when I was not. This caused me days worth of project slow down, and this happened multiple times throughout the term. I believe that I would've had a much better shot at completing the project if I.
 
 
 
