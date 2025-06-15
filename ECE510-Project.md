@@ -8,7 +8,9 @@ It took some time to get everything set up for LayoutParser, having to create a 
 
 After having some fun with LayoutParser and ChatGPT, I then asked ChatGPT that I would like a python script that will benchmark LayoutParser so that I can find out what its biggest bottleneck is. Once again, ChatGPT wrote the script with ease. It gave me a python script that took a test image and gave me the time it took for each part of LayoutParser. According to the benchmark, the results of which can be seen below, show that the OCR is the largest bottleneck. With these results I think I have a clear path forward.
 
-### [Put bottleneck results here] 
+
+<img width="502" alt="Screenshot 2025-06-14 at 6 36 45 PM" src="https://github.com/user-attachments/assets/93836b9c-1f46-4f8d-8a32-d32c80e84733" />
+
 
 After doing some benchmarking, profiling, and asking ChatGPT I decided to move from accelerating LayoutParser to accelerating [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR). I decided that LayoutParser was too big of a workload to try to accelerate, it seemed a little more reasonable to accelerate an OCR, which is one part of LayoutParser. PaddleOCR is a newer, faster, more lightweight OCR. 
 
@@ -26,9 +28,10 @@ The script that ChatGPT gave me shows that the largest bottlenecks for PaddleOCR
 
 ChatGPT also gave me a list of different ways I could speed up PaddleOCR, but I opted to not do any modifications and keep PaddleOCR the same as when I installed it.
 
-### [Insert PaddleOCR benchmarking] 
+<img width="613" alt="Screenshot 2025-06-14 at 6 38 55 PM" src="https://github.com/user-attachments/assets/51db3585-876f-43a8-a82e-86e741777d0c" />
 
 I also asked ChatGPT if it could give me an overview of all the pieces of PaddleOCR and how they fit together, it gave me a pretty nice looking and easy to understand overview which can be seen below 
+
 
 ```
 Input Image
@@ -58,7 +61,7 @@ Final Output: List of text strings with coordinates
 
 I was curious about what part of the python script is taking up most of the computation time, it was mentioned in class that snakeviz is a good way to visualize the time spent in each function call. I asked ChatGPT to profile PaddleOCR using snakeviz and line_profiler to be able to profile detection time and recognition time separately to visualize it. ChatGPT was easily able to give me a python script, using the libraries I wanted, with instructions on how to run it. The results, which can be seen below, show that the majority of the time spent running the script is spent in PaddleOCR's own library PaddlePaddle. I think this is a good thing, as it's not spending most of its time in really large well optimized library that I know of. 
 
-### [Insert image of PaddleOCR profiling] 
+<img width="613" alt="Screenshot 2025-06-14 at 6 38 55 PM" src="https://github.com/user-attachments/assets/51db3585-876f-43a8-a82e-86e741777d0c" />
 
 As for accelerating PaddleOCR, I think it makes most sense to choose one of the two and focus on that rather than trying to accelerate both stages. 
 
