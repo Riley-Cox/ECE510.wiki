@@ -61,13 +61,13 @@ Final Output: List of text strings with coordinates
 
 I was curious about what part of the python script is taking up most of the computation time, it was mentioned in class that snakeviz is a good way to visualize the time spent in each function call. I asked ChatGPT to profile PaddleOCR using snakeviz and line_profiler to be able to profile detection time and recognition time separately to visualize it. ChatGPT was easily able to give me a python script, using the libraries I wanted, with instructions on how to run it. The results, which can be seen below, show that the majority of the time spent running the script is spent in PaddleOCR's own library PaddlePaddle. I think this is a good thing, as it's not spending most of its time in really large well optimized library that I know of. 
 
-<img width="613" alt="Screenshot 2025-06-14 at 6 38 55 PM" src="https://github.com/user-attachments/assets/51db3585-876f-43a8-a82e-86e741777d0c" />
+<img width="970" alt="Screenshot 2025-06-14 at 6 48 09 PM" src="https://github.com/user-attachments/assets/c4f7456e-5ea0-434b-a9a0-fa33587eae9b" />
+
 
 As for accelerating PaddleOCR, I think it makes most sense to choose one of the two and focus on that rather than trying to accelerate both stages. 
 
-Because of that, I decided to focus on accelerating PaddleOCR by offloading the text detection stage onto hardware. Specifically, I told ChatGPT "I want to create a hardware accelerator for PaddleOCR by offloading the text detection stage onto hardware via ASIC" and in response it reassured me that this was a great project idea and that it was "totally achievable". It then asked if I wanted a project roadmap, to which I said yes. It laid out to me a nice looking seemingly detailed roadmap of milestones for this project. The roadmap can be seen below.
+Because of that, I decided to focus on accelerating PaddleOCR by offloading the text detection stage onto hardware. Specifically, I told ChatGPT "I want to create a hardware accelerator for PaddleOCR by offloading the text detection stage onto hardware via ASIC" and in response it reassured me that this was a great project idea and that it was "totally achievable". It then asked if I wanted a project roadmap, to which I said yes. It laid out to me a nice looking seemingly detailed roadmap of milestones for this project. The roadmap can be seen [here](https://github.com/Riley-Cox/ECE510/wiki/Project-Roadmap).
 
-### [Insert image of roadmap here]  
 
 # Building PaddleOCR Accelerator
 
