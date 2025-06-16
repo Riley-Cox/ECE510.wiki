@@ -220,7 +220,7 @@ https://chatgpt.com/share/684f89e0-f840-800c-9ad7-fbade9b53f71
 
 ## Results
 
-In simulation, my average inference time is 0.03 ms. This is a massive reduction from the inference seen when running PaddleOCR's text detection stage. Though this is not a truly fair comparison as my design is only utilizing 6 CNN layers while PaddleOCR utilizes anywhere from 15 to 30 layers. This design also never made it to the synthesis level, something that my project needs to be considered successful. The results of the testbench and PaddleOCR's inference can be seen below.
+In simulation, my average inference time is 0.03 ms. This is a massive reduction from the inference seen when running PaddleOCR's text detection stage. Though this is not a truly fair comparison as my design is only utilizing 6 CNN layers while PaddleOCR utilizes anywhere from 15 to 30 layers. This design also never made it to the synthesis level, something that my project needs to be considered successful. The files that led me to these results can be found on my GitHub in the following directory layoutparser/HDL/main/scale. The results of the testbench and PaddleOCR's inference can be seen below.
 
 ![image](https://github.com/user-attachments/assets/ef5c4614-f332-4f3b-a011-082a791cf934)
 
