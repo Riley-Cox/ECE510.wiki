@@ -96,5 +96,13 @@ Running this design in questasim showed no errors, but the results were not idea
 
 I asked it about this, and it suggested changing the weight calculation. Doing this showed better results, with the network spiking occasionally
 
-The neuron network files can be seen on this github, the full transcript is provided in a .txt file.
+The neuron network files can be seen on this github.
+
+Here are the results of the testbench for the LIF neural network.
+
+![image](https://github.com/user-attachments/assets/e6640426-5b2f-4d9e-a284-82c41b9a7ffb)
+
+
+The conversation with ChatGPT can be found by clicking the following link.  
+https://chatgpt.com/share/684f90c7-5880-800c-a103-038b335006c3
 
