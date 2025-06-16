@@ -1,6 +1,41 @@
 # ECE 510 Project Wiki Introduction
 Welcome to my project wiki page. This wiki page will mainly be written in an informal blog style as I progress through my project. I will be talking about my thoughts about certain aspects of the project, what I think is working and not working. I'll be documenting any achievements large and small, as well as any setbacks I experience. The work done in this project relied heavily on the use of an LLM, in this case ChatGPT. The LLM was used for profiling, module designs, and test bench designs. I attempted to modify code by myself as little as possible to see how far just using an LLM like ChatGPT could take me.
 
+# Heilmeier Questions
+```
+1. What are you trying to do?
+
+I am trying to accelerate text detection/text recognition for the text extraction unit in PaddleOCR. This is the largest bottleneck for the OCR, being able to accelerate this workload would improve performance dramatically.
+
+2. How is it done today, and what are the limits of current practice?
+
+Today it is all done in software. PaddleOCR is the fastest and most accurate open source OCR, though it still has large bottlenecks in its neural networks.
+
+3. What is new in your approach, and why do you think it will be successful?
+
+I will be attempting to accelerate the OCR by putting the bottlenecks in hardware. Implementing the workload in hardware will allow it to be parallelized improving performance. 
+
+4. Who cares? If you are successful, what difference will it make?
+
+By accelerating the workload by putting into an ASIC we would see dramatic improvements in the workloads performance. This will be helpful when extract text from large documents and for translating text. 
+
+5. What are the risks?
+
+The largest risk is not being able to implement it in hardware at all. Implementing the text detection in hardware may be too large of a task to accomplish in the amount of time we have. 
+
+6. How much will it cost?
+
+The only cost will be the fabrication of the ASIC if I ever decide to pursue that.
+
+7. How long will it take?
+
+The full HDL implementation of the workload will hopefully not take me too long, a few weeks to get a fleshed out HDL design, and some extra time to reiterate on the design.
+
+8. What are the midterm and final “exams” to check for success?
+
+The midterm will be a working HDL design that is able to complete its task. The final exam will be and updated design that can show improvements over the original software implementation.
+```
+
 # Speeding up document parsing and text extraction
 The project idea that I landed on was analyzing a document parser/text extractor workload and benchmarking it to discover its bottlenecks with the hope of being able to model that area in hardware to improve workload performance. The specific workload I will be using for this project is [LayoutParser](https://github.com/Layout-Parser/layout-parser).
 
