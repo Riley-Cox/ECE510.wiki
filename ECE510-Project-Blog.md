@@ -12,9 +12,18 @@ After having some fun with LayoutParser and ChatGPT, I then asked ChatGPT that I
 <img width="502" alt="Screenshot 2025-06-14 at 6 36 45 PM" src="https://github.com/user-attachments/assets/93836b9c-1f46-4f8d-8a32-d32c80e84733" />
 
 
+
 After doing some benchmarking, profiling, and asking ChatGPT I decided to move from accelerating LayoutParser to accelerating [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR). I decided that LayoutParser was too big of a workload to try to accelerate, it seemed a little more reasonable to accelerate an OCR, which is one part of LayoutParser. PaddleOCR is a newer, faster, more lightweight OCR. 
 
 After asking ChatGPT is accerlating PaddleOCR by moving it into hardware via ASIC, it told me that it was definitely a reasonable goal. To be very sure of myself so I didn't go down another route that ultimately won't work, I asked ChatGPT for a comparison of different OCR's. It compared the three most popular open-source OCR libraries: PaddleOCR, Tesseract, and EasyOCR. It highlights the strengths of PaddleOCR being its high accuracy and ability to handle complex layouts.
+
+ChatGPT Chat links for benchmarking and profiling:  
+https://chatgpt.com/share/684f84fc-d398-800c-be84-d1ae9fc4da78  
+https://chatgpt.com/share/684f8542-1b4c-800c-8b71-ee9ed8a4b867  
+https://chatgpt.com/share/684f8580-e7b4-800c-affc-c7991816723d  
+https://chatgpt.com/share/684f8593-11dc-800c-a9b3-163e14db1dd6  
+https://chatgpt.com/share/684f8977-25b4-800c-bd49-4c15de09f954
+
 
 # PaddleOCR Benchmarking and Profiling
 Like how I did with LayoutParser, I asked ChatGPT to create a python script that could benchmark PaddleOCR and show me which part of PaddleOCR is the largest bottleneck. After knowing the bottleneck I'll use ChatGPT to research how to accelerate it. 
@@ -163,9 +172,25 @@ This became another large setback, no matter how many times or how many differen
 
 With the new weights for the 6th layer, I had ChatGPT re-generate the testbench. This time the testbench will take in a 640x640 pixel rgb mem file, along with mem files for the kernels and biases. The 6 layer CNN will perform the convolutions on the image file, give me the results, and also give me the average inference time. Note that this is in simulation, so not actually comparable to hardware performance.
 
+ChatGPT links for hardware modeling:  
+https://chatgpt.com/share/684f87a4-7290-800c-89d7-a359d1e5f932  
+https://chatgpt.com/share/684f8901-6b04-800c-831f-645366e84ef0  
+https://chatgpt.com/share/684f8999-b090-800c-bd21-e0e8bcf68052  
+https://chatgpt.com/share/684f89ab-77ac-800c-b81f-50d926febfa5  
+https://chatgpt.com/share/684f89bc-6158-800c-a993-5c1314cc228d  
+https://chatgpt.com/share/684f89c9-f07c-800c-82b4-74af16089e99  
+https://chatgpt.com/share/684f89d4-a1dc-800c-876e-325e64b2a1a9  
+https://chatgpt.com/share/684f89e0-f840-800c-9ad7-fbade9b53f71
+
+
 ## Results
 
-In simulation, my average inference time is 0.03 ms. This is a massive reduction from the inference seen when running PaddleOCR's text detection stage. Though this is not a truly fair comparison as my design is only utilizing 6 CNN layers while PaddleOCR utilizes anywhere from 15 to 30 layers. This design also never made it to the synthesis level, something that my project needs to be considered successful. The results of the testbench can be seen below.
+In simulation, my average inference time is 0.03 ms. This is a massive reduction from the inference seen when running PaddleOCR's text detection stage. Though this is not a truly fair comparison as my design is only utilizing 6 CNN layers while PaddleOCR utilizes anywhere from 15 to 30 layers. This design also never made it to the synthesis level, something that my project needs to be considered successful. The results of the testbench and PaddleOCR's inference can be seen below.
+
+![image](https://github.com/user-attachments/assets/ef5c4614-f332-4f3b-a011-082a791cf934)
+
+![image](https://github.com/user-attachments/assets/2d05011c-0742-4464-8fe3-350ddd5e6253)
+
 
 ## Future
 
@@ -173,7 +198,7 @@ I believe that my design has the potential to be a successful accelerator, I jus
 
 ## Reflection
 
-Many mistakes were made during the time spent on this project. A harmful trend that I continuously made was asking ChatGPT if my design was a good one. ChatGPT tends to agree with you when you propose a question like that and it was because of this I believed that I was progressing the right direction when I was not. This caused me days worth of project slow down, and this happened multiple times throughout the term. I believe that I would've had a much better shot at completing the project if I.
+Many mistakes were made during the time spent on this project. A harmful trend that I continuously made was asking ChatGPT if my design was a good one. ChatGPT tends to agree with you when you propose a question like that and it was because of this I believed that I was progressing the right direction when I was not. This caused me days worth of project slow down, and this happened multiple times throughout the term. I believe that I would've had a much better shot at completing the project if I started with asking ChatGPT to generate a SystemVerilog model that would put PaddleOCR's text detection CNN layers into hardware. Giving ChatGPT a clear specific goal is a much more effective way at utilizing its strengths rather than asking questions regarding the validity of a design choice. 
 
 
 
