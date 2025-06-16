@@ -198,7 +198,7 @@ Once again, it's hard to call this a fair comparison because of it not having th
 
 I believe that my design has the potential to be a successful accelerator, I just wasn't able to get it there. Future work that I would like to work on includes: increasing the amount of CNN layers to match PaddleOCR's, parameterizing the image size so that I can feed it many different sized images, and of course, synthesizing the design down to the ASIC level and doing a truly fair comparison to PaddleOCR.
 
-## Reflection
+# Reflection
 
 Many mistakes were made during the time spent on this project. A harmful trend that I continuously made was asking ChatGPT if my design was a good one. ChatGPT tends to agree with you when you propose a question like that and it was because of this I believed that I was progressing the right direction when I was not. This caused me days worth of project slow down, and this happened multiple times throughout the term. I believe that I would've had a much better shot at completing the project if I started with asking ChatGPT to generate a SystemVerilog model that would put PaddleOCR's text detection CNN layers into hardware. Giving ChatGPT a clear specific goal is a much more effective way at utilizing its strengths rather than asking questions regarding the validity of a design choice. 
 
