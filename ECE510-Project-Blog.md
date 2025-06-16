@@ -191,6 +191,8 @@ In simulation, my average inference time is 0.03 ms. This is a massive reduction
 
 ![image](https://github.com/user-attachments/assets/2d05011c-0742-4464-8fe3-350ddd5e6253)
 
+Once again, it's hard to call this a fair comparison because of it not having the true weights of PaddleOCR, it only being six layers, and it having to be run on separate hardware since I was unable to install PaddleOCR on the same machine as I ran the simulations on. I do believe that there is hope for this project.
+
 
 ## Future
 
